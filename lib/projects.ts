@@ -17,6 +17,7 @@ export const projects: Project[] = [
     url:    "https://bala.mx",
     image:  "/projects/001.jpg",
     stack:  "Shopify",
+    badge:  "German Design Award 2026",
     descEs: "Infraestructura digital para una de las agencias de branding más importantes de México. Desarrollo de tema personalizado y optimización de rendimiento.",
     descEn: "Digital infrastructure for one of Mexico's most important branding agencies. Custom theme development and performance optimization.",
   },
@@ -44,9 +45,8 @@ export const projects: Project[] = [
     url:    "https://casacerveceracrucru.com",
     image:  "/projects/004.jpg",
     stack:  "WordPress",
-    badge:  "German Design Award 2026",
-    descEs: "Implementación técnica del sitio web para cervecería artesanal mexicana. El diseño gráfico del proyecto fue reconocido con el German Design Award 2026.",
-    descEn: "Technical implementation of the website for a Mexican craft brewery. The project's graphic design was recognized with the German Design Award 2026.",
+    descEs: "Implementación técnica del sitio web para cervecería artesanal mexicana.",
+    descEn: "Technical implementation of the website for a Mexican craft brewery.",
   },
   {
     id:     "005",
@@ -54,8 +54,8 @@ export const projects: Project[] = [
     url:    "https://scimmia.mx",
     image:  "/projects/005.jpg",
     stack:  "WordPress · WooCommerce",
-    descEs: "E-commerce e infraestructura digital completa para marca mexicana de moda. Setup integral desde hosting hasta tienda en línea.",
-    descEn: "Full e-commerce and digital infrastructure for a Mexican fashion brand. Complete setup from hosting to online store.",
+    descEs: "E-commerce e infraestructura digital completa para marca mexicana de diseño y producción industrial. Setup integral desde hosting hasta tienda en línea.",
+    descEn: "Full e-commerce and digital infrastructure for a Mexican industrial design and production company. Complete setup from hosting to online store.",
   },
 
   // ─── Extended portfolio ───────────────────────────────────────────────
