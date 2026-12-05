@@ -39,7 +39,7 @@ I'm Gabriel Moreno Azcona (Gabo). Bilingual (ES/EN) freelance web developer and 
   - Text muted: `rgba(224,230,236,0.4)`
 - **Hosting:** Vercel — connected to GitHub, auto-deploys on push
 - **Forms:** Formspree (I will provide endpoint when we reach Contact)
-- **Images:** Microlink API for project screenshots
+- **Images:** Local screenshots in `public/projects/<id>.jpg`, generated with `npm run screenshots` (all) or `npm run screenshots -- 004` (one)
 
 ---
 
@@ -147,7 +147,7 @@ app/
 components/
   Nav.tsx                → Navigation, ARGAND_ logo, EN/ES toggle
   Footer.tsx             → Footer
-  ProjectCard.tsx        → Project card with Microlink screenshot
+  ProjectCard.tsx        → Project card with local screenshot
   ProjectModal.tsx       → Modal that opens on card click
 
 lib/
@@ -188,13 +188,10 @@ public/
 
 ### Step 5 — Project data and components
 - `lib/projects.ts` — array of 5 projects with all data
-- `components/ProjectCard.tsx` — card with Microlink screenshot
+- `components/ProjectCard.tsx` — card with local screenshot
 - `components/ProjectModal.tsx` — modal with full project detail + link to client site
 
-Microlink image pattern:
-```tsx
-const screenshotUrl = `https://api.microlink.io/?url=${project.url}&screenshot=true&meta=false&embed=screenshot.url`
-```
+Screenshots: each project has an `image` field pointing to `/projects/<id>.jpg`.
 
 ### Step 6 — Home page (`app/page.tsx`)
 Sections in order:

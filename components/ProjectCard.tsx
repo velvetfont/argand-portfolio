@@ -12,7 +12,6 @@ interface Props {
 export default function ProjectCard({ project, onClick }: Props) {
   const { lang } = useLanguage();
   const desc = lang === "es" ? project.descEs : project.descEn;
-  const screenshotUrl = `https://api.microlink.io/?url=${encodeURIComponent(project.url)}&screenshot=true&meta=false&embed=screenshot.url`;
 
   return (
     <article
@@ -26,14 +25,15 @@ export default function ProjectCard({ project, onClick }: Props) {
     >
       {/* Screenshot */}
       <div className="relative overflow-hidden" style={{ aspectRatio: "16/9" }}>
-        <Image
-          src={screenshotUrl}
-          alt={project.client}
-          fill
-          sizes="(max-width: 768px) 100vw, 50vw"
-          className="object-cover transition-transform duration-700 group-hover:scale-105"
-          unoptimized
-        />
+        {project.image && (
+          <Image
+            src={project.image}
+            alt={project.client}
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            className="object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+        )}
         {/* Hover overlay */}
         <div
           className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100"

@@ -35,7 +35,6 @@ export default function ProjectModal({ project, onClose }: Props) {
   if (!project) return null;
 
   const desc = lang === "es" ? project.descEs : project.descEn;
-  const screenshotUrl = `https://api.microlink.io/?url=${encodeURIComponent(project.url)}&screenshot=true&meta=false&embed=screenshot.url`;
   const visitLabel = lang === "es" ? "Visitar sitio →" : "Visit site →";
   const closeLabel = lang === "es" ? "// Cerrar" : "// Close";
 
@@ -59,14 +58,15 @@ export default function ProjectModal({ project, onClose }: Props) {
       >
         {/* Screenshot */}
         <div className="relative w-full" style={{ aspectRatio: "16/9" }}>
-          <Image
-            src={screenshotUrl}
-            alt={project.client}
-            fill
-            sizes="672px"
-            className="object-cover"
-            unoptimized
-          />
+          {project.image && (
+            <Image
+              src={project.image}
+              alt={project.client}
+              fill
+              sizes="672px"
+              className="object-cover"
+            />
+          )}
         </div>
 
         {/* Content */}

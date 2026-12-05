@@ -18,7 +18,8 @@ const clients = [
   { name: "Eliot Channel",                 url: "https://ec.argand.mx" },
   { name: "Eliot Media",                   url: "https://em.argand.mx" },
   { name: "Innout Casa Productora",        url: "https://innoutshoots.com" },
-  { name: "Shanti Casa Productora",        url: "https://shanti.argand.mx" },
+  { name: "Shanti Casa Productora" }, // sin liga hasta que el sitio esté arriba
+  { name: "INK PR" }, // sin liga: inkpr.com.mx ahora es otro sitio
   { name: "Peluches Shinymals",            url: "https://shinymals.com.mx" },
   { name: "Melding.tv",                    url: "https://melding.tv" },
   { name: "Academia Stage Danza",          url: "https://stage.argand.mx" },
@@ -334,25 +335,33 @@ export default function Home() {
           {t("clients.tag")}
         </p>
         <div className="reveal flex flex-wrap gap-2">
-          {clients.map((client) => (
-            <a
-              key={client.name}
-              href={client.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-mono text-sm transition-all duration-200 hover:text-cyan-400 hover:border-cyan-400"
-              style={{
-                color: "rgba(224,230,236,0.35)",
-                border: "1px solid rgba(245,158,11,0.08)",
-                padding: "6px 14px",
-                borderRadius: "2px",
-                fontFamily: "var(--font-space-mono), monospace",
-                textDecoration: "none",
-              }}
-            >
-              {client.name}
-            </a>
-          ))}
+          {clients.map((client) => {
+            const className = "font-mono text-sm";
+            const style = {
+              color: "rgba(224,230,236,0.35)",
+              border: "1px solid rgba(245,158,11,0.08)",
+              padding: "6px 14px",
+              borderRadius: "2px",
+              fontFamily: "var(--font-space-mono), monospace",
+              textDecoration: "none",
+            };
+            return client.url ? (
+              <a
+                key={client.name}
+                href={client.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${className} transition-all duration-200 hover:text-cyan-400 hover:border-cyan-400`}
+                style={style}
+              >
+                {client.name}
+              </a>
+            ) : (
+              <span key={client.name} className={className} style={style}>
+                {client.name}
+              </span>
+            );
+          })}
         </div>
       </section>
 
