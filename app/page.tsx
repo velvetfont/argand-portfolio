@@ -10,28 +10,22 @@ import type { Project } from "@/lib/projects";
 
 const clients = [
   { name: "Taller Multidisciplinar",       url: "https://tallermulti.mx" },
-  { name: "Hotel Nana Vida",               url: "https://nanavida.com" },
   { name: "Grupo Ruz",                     url: "https://gruporuz.com.mx" },
-  { name: "American Polo",                 url: "https://americanpolo.argand.mx" },
-  { name: "Paseo Destino",                 url: "https://pd.argand.mx" },
-  { name: "Eliot Awards",                  url: "https://eliotawards.com" },
   { name: "Eliot Channel",                 url: "https://ec.argand.mx" },
   { name: "Eliot Media",                   url: "https://em.argand.mx" },
   { name: "Innout Casa Productora",        url: "https://innoutshoots.com" },
   { name: "Shanti Casa Productora" }, // sin liga hasta que el sitio esté arriba
   { name: "INK PR" }, // sin liga: inkpr.com.mx ahora es otro sitio
-  { name: "Peluches Shinymals",            url: "https://shinymals.com.mx" },
   { name: "Melding.tv",                    url: "https://melding.tv" },
-  { name: "Academia Stage Danza",          url: "https://stage.argand.mx" },
   { name: "Prieto Estudio",                url: "https://estudioprieto.mx" },
   { name: "Divots Sportsbar",              url: "https://divots.mx" },
   { name: "VicoverPro",                    url: "https://vicoverpro.com" },
   { name: "Mochilas Truzt",                url: "https://truzt.com.mx" },
   { name: "Glis Packaging",                url: "https://glismx.com" },
-  { name: "Mexaheads",                     url: "https://mexaheads.com" },
   { name: "Pablo Navajas · Nelly Mercado", url: "https://pablonavajas.com" },
   { name: "Ariel Rojo · Nelly Mercado",    url: "https://arielrojo.com" },
   { name: "Peek Toys",                     url: "https://peektoys.com" },
+  { name: "Casa de Kids",                  url: "https://casadekids.org" },
 ];
 
 const MATRIX_CHARS = "アイウエオカキクケコサシスセソタチツテトナニヌネノ01";

@@ -92,10 +92,10 @@ export const copy: Record<string, BilingualString> = {
 
   // ─── Work ─────────────────────────────────────────────────────────────
   "work.section.tag":   { es: "// 11 años · 25+ clientes", en: "// 11 years · 25+ clients" },
-  "work.section.title": { es: "Proyectos.",                 en: "Projects." },
+  "work.section.title": { es: "Proyectos destacados.",      en: "Featured projects." },
 
   // ─── Extended client list ─────────────────────────────────────────────
-  "clients.tag": { es: "// Clientes", en: "// Clients" },
+  "clients.tag": { es: "// Otros proyectos y clientes", en: "// More client work" },
 
   // ─── Home CTA strip ───────────────────────────────────────────────────
   "cta.headline": {
