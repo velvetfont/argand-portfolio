@@ -6,27 +6,8 @@ import { useLanguage } from "@/lib/i18n";
 import { projects } from "@/lib/projects";
 import ProjectCard from "@/components/ProjectCard";
 import ProjectModal from "@/components/ProjectModal";
+import ClientList from "@/components/ClientList";
 import type { Project } from "@/lib/projects";
-
-const clients = [
-  { name: "Taller Multidisciplinar",       url: "https://tallermulti.mx" },
-  { name: "Grupo Ruz",                     url: "https://gruporuz.com.mx" },
-  { name: "Eliot Channel",                 url: "https://ec.argand.mx" },
-  { name: "Eliot Media",                   url: "https://em.argand.mx" },
-  { name: "Innout Casa Productora",        url: "https://innoutshoots.com" },
-  { name: "Shanti Casa Productora" }, // sin liga hasta que el sitio esté arriba
-  { name: "INK PR" }, // sin liga: inkpr.com.mx ahora es otro sitio
-  { name: "Melding.tv",                    url: "https://melding.tv" },
-  { name: "Prieto Estudio",                url: "https://estudioprieto.mx" },
-  { name: "Divots Sportsbar",              url: "https://divots.mx" },
-  { name: "VicoverPro",                    url: "https://vicoverpro.com" },
-  { name: "Mochilas Truzt",                url: "https://truzt.com.mx" },
-  { name: "Glis Packaging",                url: "https://glismx.com" },
-  { name: "Pablo Navajas · Nelly Mercado", url: "https://pablonavajas.com" },
-  { name: "Ariel Rojo · Nelly Mercado",    url: "https://arielrojo.com" },
-  { name: "Peek Toys",                     url: "https://peektoys.com" },
-  { name: "Casa de Kids",                  url: "https://casadekids.org" },
-];
 
 const MATRIX_CHARS = "アイウエオカキクケコサシスセソタチツテトナニヌネノ01";
 const MATRIX_COLS = 20;
@@ -148,24 +129,25 @@ export default function Home() {
         <MatrixRain />
 
         <div className="relative mx-auto w-full max-w-6xl px-6 py-24 md:py-32">
-          {heroReady && (
-            <p
-              className="mb-6 font-mono text-sm tracking-widest"
-              style={{ color: "rgba(245,158,11,0.6)", fontFamily: "var(--font-space-mono), monospace",
-                animation: "fadeInLeft 0.6s ease both" }}
-            >
-              // {t("hero.eyebrow")}
-            </p>
-          )}
+          {/* Always rendered (invisible until ready) so the page height does not jump and #anchors stay accurate */}
+          <p
+            className="mb-6 font-mono text-sm tracking-widest"
+            style={{ color: "rgba(245,158,11,0.6)", fontFamily: "var(--font-space-mono), monospace",
+              opacity: heroReady ? undefined : 0,
+              animation: heroReady ? "fadeInLeft 0.6s ease both" : undefined }}
+          >
+            // {t("hero.eyebrow")}
+          </p>
 
           <h1 className="mb-8 leading-none tracking-tight" style={{ fontSize: "clamp(3rem, 9vw, 7.5rem)" }}>
-            <span className="block" style={{ color: "#e0e6ec" }}>
+            {/* fixed line height = final typed height, so the page does not shift while typing (keeps #anchors accurate) */}
+            <span className="block" style={{ color: "#e0e6ec", height: "1em" }}>
               {heroReady ? <TypewriterText text={t("hero.headline.1")} delay={300} /> : null}
             </span>
-            <span className="block text-outline" style={{ WebkitTextStroke: "1px rgba(224,230,236,0.35)", color: "transparent" }}>
+            <span className="block text-outline" style={{ WebkitTextStroke: "1px rgba(224,230,236,0.35)", color: "transparent", height: "1em" }}>
               {heroReady ? <TypewriterText text={t("hero.headline.2")} delay={900} /> : null}
             </span>
-            <span className="block" style={{ color: "#f59e0b" }}>
+            <span className="block" style={{ color: "#f59e0b", height: "1em" }}>
               {heroReady ? <TypewriterText text={t("hero.headline.3")} delay={1500} /> : null}
             </span>
           </h1>
@@ -185,7 +167,7 @@ export default function Home() {
 
           <div className="flex flex-wrap gap-4" style={{ animation: "fadeInUp 0.8s ease 2.2s both" }}>
             <Link
-              href="/work"
+              href="/#trabajo"
               className="font-mono text-sm transition-opacity hover:opacity-75"
               style={{ color: "#07080a", backgroundColor: "#f59e0b", padding: "12px 28px", borderRadius: "2px", fontFamily: "var(--font-space-mono), monospace" }}
             >
@@ -255,7 +237,7 @@ export default function Home() {
       </section>
 
       {/* ── 4. SERVICES PREVIEW ──────────────────────────────────────── */}
-      <section className="mx-auto max-w-6xl px-6 py-24 md:py-32">
+      <section id="servicios" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24 md:py-32">
         <div className="reveal">
           <p className="mb-2 font-mono text-xs tracking-widest" style={{ color: "rgba(245,158,11,0.5)", fontFamily: "var(--font-space-mono), monospace" }}>
             // {lang === "es" ? "Servicios" : "Services"}
@@ -289,7 +271,7 @@ export default function Home() {
               <ul className="space-y-1">
                 {svc.bullets.map((b) => (
                   <li key={b} className="font-mono text-sm" style={{ color: "rgba(224,230,236,0.3)", fontFamily: "var(--font-space-mono), monospace" }}>
-                    — {b}
+                    · {b}
                   </li>
                 ))}
               </ul>
@@ -297,15 +279,10 @@ export default function Home() {
           ))}
         </div>
 
-        <div className="mt-10 text-right">
-          <Link href="/services" className="font-mono text-xs tracking-wider transition-colors hover:text-amber-400" style={{ color: "rgba(245,158,11,0.6)", fontFamily: "var(--font-space-mono), monospace" }}>
-            {lang === "es" ? "Ver todos los servicios →" : "View all services →"}
-          </Link>
-        </div>
       </section>
 
       {/* ── 5. SELECTED WORK ─────────────────────────────────────────── */}
-      <section className="px-6 py-24 md:py-32" style={{ borderTop: "1px solid rgba(245,158,11,0.08)" }}>
+      <section id="trabajo" className="scroll-mt-24 px-6 py-24 md:py-32" style={{ borderTop: "1px solid rgba(245,158,11,0.08)" }}>
         <div className="mx-auto max-w-6xl">
           <div className="reveal">
             <p className="mb-2 font-mono text-xs tracking-widest" style={{ color: "rgba(245,158,11,0.5)", fontFamily: "var(--font-space-mono), monospace" }}>
@@ -325,38 +302,7 @@ export default function Home() {
 
       {/* ── 6. EXTENDED CLIENT LIST ──────────────────────────────────── */}
       <section className="mx-auto max-w-6xl px-6 pb-24 md:pb-32">
-        <p className="reveal mb-6 font-mono text-sm tracking-widest" style={{ color: "rgba(245,158,11,0.5)", fontFamily: "var(--font-space-mono), monospace" }}>
-          {t("clients.tag")}
-        </p>
-        <div className="reveal flex flex-wrap gap-2">
-          {clients.map((client) => {
-            const className = "font-mono text-sm";
-            const style = {
-              color: "rgba(224,230,236,0.35)",
-              border: "1px solid rgba(245,158,11,0.08)",
-              padding: "6px 14px",
-              borderRadius: "2px",
-              fontFamily: "var(--font-space-mono), monospace",
-              textDecoration: "none",
-            };
-            return client.url ? (
-              <a
-                key={client.name}
-                href={client.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`${className} transition-all duration-200 hover:text-cyan-400 hover:border-cyan-400`}
-                style={style}
-              >
-                {client.name}
-              </a>
-            ) : (
-              <span key={client.name} className={className} style={style}>
-                {client.name}
-              </span>
-            );
-          })}
-        </div>
+        <ClientList reveal />
       </section>
 
       {/* ── 7. CTA STRIP ─────────────────────────────────────────────── */}

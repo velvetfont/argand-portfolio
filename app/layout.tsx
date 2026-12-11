@@ -18,7 +18,7 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "Argand — Infraestructura Digital · Gabriel Moreno",
+  title: "Argand · Infraestructura Digital · Gabriel Moreno",
   description:
     "Ingeniero de sistemas y socio técnico bilingüe para empresas mexicanas. Infraestructura web, integración de IA y consultoría técnica. Ciudad de México.",
   keywords: [
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Gabriel Moreno Azcona" }],
   metadataBase: new URL("https://argand.mx"),
   openGraph: {
-    title: "Argand — Infraestructura Digital",
+    title: "Argand · Infraestructura Digital",
     description:
       "Bilingual technical partner for Mexican businesses. Web infrastructure, AI integration, technical consulting.",
     url: "https://argand.mx",
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Argand — Infraestructura Digital",
+    title: "Argand · Infraestructura Digital",
     description:
       "Bilingual technical partner for Mexican businesses. Web infrastructure, AI integration, technical consulting.",
   },

@@ -27,8 +27,8 @@ export const projects: Project[] = [
     url:    "https://smpslegal.com",
     image:  "/projects/002.jpg",
     stack:  "WordPress",
-    descEs: "Sitio web e infraestructura digital para despacho de abogados en Ciudad de México. Cliente activo — hosting, mantenimiento y soporte técnico mensual.",
-    descEn: "Website and digital infrastructure for a Mexico City law firm. Active retainer client — hosting, maintenance, and monthly technical support.",
+    descEs: "Sitio web e infraestructura digital para despacho de abogados en Ciudad de México. Cliente activo: hosting, mantenimiento y soporte técnico mensual.",
+    descEn: "Website and digital infrastructure for a Mexico City law firm. Active retainer client: hosting, maintenance, and monthly technical support.",
   },
   {
     id:     "003",
@@ -112,8 +112,8 @@ export const projects: Project[] = [
     url:    "https://ea.argand.mx",
     image:  "/projects/011.jpg",
     stack:  "WordPress",
-    descEs: "Implementación técnica para los premios de redes sociales más importantes de México — los 'Oscares mexicanos' del medio digital. En colaboración con Amalgama Studio.",
-    descEn: "Technical implementation for Mexico's most important social media awards — the Mexican 'Oscars' of the digital industry. In collaboration with Amalgama Studio.",
+    descEs: "Implementación técnica para los premios de redes sociales más importantes de México, los 'Oscares mexicanos' del medio digital. En colaboración con Amalgama Studio.",
+    descEn: "Technical implementation for Mexico's most important social media awards, the Mexican 'Oscars' of the digital industry. In collaboration with Amalgama Studio.",
   },
   {
     id:     "012",

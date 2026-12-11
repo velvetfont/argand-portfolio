@@ -9,8 +9,8 @@ export default function Nav() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const mainLinks = [
-    { key: "nav.work",     href: "/work" },
-    { key: "nav.services", href: "/services" },
+    { key: "nav.work",     href: "/#trabajo" },
+    { key: "nav.services", href: "/#servicios" },
     { key: "nav.contact",  href: "/contact" },
   ];
 

@@ -45,7 +45,7 @@ export default function ProjectModal({ project, onClose }: Props) {
       style={{ backgroundColor: "rgba(7,8,10,0.92)" }}
       onClick={onClose}
     >
-      {/* Panel — stop propagation so clicking inside doesn't close */}
+      {/* Panel: stop propagation so clicking inside doesn't close */}
       <div
         className="relative w-full max-w-2xl overflow-y-auto"
         style={{

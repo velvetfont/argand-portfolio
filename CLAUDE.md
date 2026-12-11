@@ -130,11 +130,7 @@ All copy exists in both languages. See the copy section below.
 
 ```
 app/
-  page.tsx               → Home
-  work/
-    page.tsx             → Work
-  services/
-    page.tsx             → Services
+  page.tsx               → Home (Work = #trabajo and Services = #servicios are sections of the home; /work and /services redirect there)
   contact/
     page.tsx             → Contact
   ai-lab/
@@ -203,12 +199,12 @@ Sections in order:
 6. Extended client list — pill grid
 7. CTA strip — "Hablemos de tu proyecto" → Contact
 
-### Step 7 — Work page (`app/work/page.tsx`)
+### Step 7 — Work (section `#trabajo` of the home; no separate page)
 - Section intro
 - Full grid of 5 ProjectCards
 - Click opens ProjectModal
 
-### Step 8 — Services page (`app/services/page.tsx`)
+### Step 8 — Services (section `#servicios` of the home; no separate page)
 - Infraestructura digital definition
 - 3 service cards full detail with bullets
 - AI card uses cyan accent instead of amber
