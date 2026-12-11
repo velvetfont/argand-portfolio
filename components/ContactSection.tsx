@@ -1,11 +1,13 @@
 "use client";
 
+// Contact section of the home page (#contacto). Posts to app/api/contact/route.ts.
+
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/lib/i18n";
 
 type FormState = "idle" | "submitting" | "success" | "error";
 
-export default function ContactPage() {
+export default function ContactSection() {
   const { t, lang } = useLanguage();
   const [formState, setFormState] = useState<FormState>("idle");
   // When the form appeared; the server rejects instant (bot) submissions.
@@ -47,9 +49,14 @@ export default function ContactPage() {
   ];
 
   return (
-    <main className="mx-auto max-w-6xl px-6 pt-32 pb-24">
+    <section
+      id="contacto"
+      className="scroll-mt-24 px-6 py-24 md:py-32"
+      style={{ borderTop: "1px solid rgba(245,158,11,0.08)", background: "linear-gradient(180deg, #07080a 0%, #0b0d10 100%)" }}
+    >
+      <div className="mx-auto max-w-6xl">
 
-      {/* ── Page header ────────────────────────────────────────────── */}
+      {/* ── Section header ────────────────────────────────────────────── */}
       <div className="mb-16">
         <p
           className="mb-2 font-mono text-xs tracking-widest"
@@ -57,7 +64,7 @@ export default function ContactPage() {
         >
           // {lang === "es" ? "Contacto" : "Contact"}
         </p>
-        <h1
+        <h2
           className="mb-4 text-4xl font-semibold tracking-tight md:text-6xl"
           style={{ color: "#e0e6ec" }}
         >
@@ -65,7 +72,7 @@ export default function ContactPage() {
           <span style={{ WebkitTextStroke: "1px rgba(245,158,11,0.5)", color: "transparent" }}>
             {t("contact.headline.2")}
           </span>
-        </h1>
+        </h2>
         <p
           className="max-w-xl text-sm leading-relaxed"
           style={{ color: "rgba(224,230,236,0.4)" }}
@@ -289,6 +296,7 @@ export default function ContactPage() {
           </div>
         </div>
       </div>
-    </main>
+      </div>
+    </section>
   );
 }

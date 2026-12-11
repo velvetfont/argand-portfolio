@@ -7,6 +7,7 @@ import { projects } from "@/lib/projects";
 import ProjectCard from "@/components/ProjectCard";
 import ProjectModal from "@/components/ProjectModal";
 import ClientList from "@/components/ClientList";
+import ContactSection from "@/components/ContactSection";
 import type { Project } from "@/lib/projects";
 
 const MATRIX_CHARS = "アイウエオカキクケコサシスセソタチツテトナニヌネノ01";
@@ -174,7 +175,7 @@ export default function Home() {
               {t("hero.cta.work")}
             </Link>
             <Link
-              href="/contact"
+              href="/#contacto"
               className="font-mono text-sm transition-all hover:border-cyan-400 hover:text-cyan-400"
               style={{ color: "rgba(224,230,236,0.7)", border: "1px solid rgba(224,230,236,0.2)", padding: "12px 28px", borderRadius: "2px", fontFamily: "var(--font-space-mono), monospace" }}
             >
@@ -305,28 +306,8 @@ export default function Home() {
         <ClientList reveal />
       </section>
 
-      {/* ── 7. CTA STRIP ─────────────────────────────────────────────── */}
-      <section
-        className="reveal px-6 py-20"
-        style={{ borderTop: "1px solid rgba(245,158,11,0.08)", background: "linear-gradient(180deg, #07080a 0%, #0b0d10 100%)" }}
-      >
-        <div className="mx-auto flex max-w-6xl flex-col items-center gap-8 text-center md:flex-row md:justify-between md:text-left">
-          <h2 className="text-3xl font-semibold tracking-tight md:text-4xl" style={{ color: "#e0e6ec" }}>
-            {lang === "es" ? (
-              <>Hablemos de tu <span style={{ WebkitTextStroke: "1px rgba(245,158,11,0.5)", color: "transparent" }}>proyecto.</span></>
-            ) : (
-              <>{"Let's talk about your"} <span style={{ WebkitTextStroke: "1px rgba(245,158,11,0.5)", color: "transparent" }}>project.</span></>
-            )}
-          </h2>
-          <Link
-            href="/contact"
-            className="shrink-0 font-mono text-sm transition-opacity hover:opacity-75"
-            style={{ color: "#07080a", backgroundColor: "#f59e0b", padding: "14px 32px", borderRadius: "2px", fontFamily: "var(--font-space-mono), monospace" }}
-          >
-            {t("cta.button")}
-          </Link>
-        </div>
-      </section>
+      {/* ── 7. CONTACT ───────────────────────────────────────────────── */}
+      <ContactSection />
 
       {/* Project modal */}
       <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />

@@ -11,7 +11,7 @@ export default function Nav() {
   const mainLinks = [
     { key: "nav.work",     href: "/#trabajo" },
     { key: "nav.services", href: "/#servicios" },
-    { key: "nav.contact",  href: "/contact" },
+    { key: "nav.contact",  href: "/#contacto" },
   ];
 
   const dimLinks = [

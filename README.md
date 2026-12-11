@@ -37,7 +37,7 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 ## Contact form
 
-The form on `/contact` posts to `app/api/contact/route.ts`, which emails each message through [Resend](https://resend.com) from the verified `argand.mx` domain.
+The form in the contact section of the home page (`/#contacto`) posts to `app/api/contact/route.ts`, which emails each message through [Resend](https://resend.com) from the verified `argand.mx` domain.
 
 Environment variables (set in Vercel for Production and Preview):
 

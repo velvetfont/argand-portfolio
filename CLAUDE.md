@@ -130,9 +130,7 @@ All copy exists in both languages. See the copy section below.
 
 ```
 app/
-  page.tsx               → Home (Work = #trabajo and Services = #servicios are sections of the home; /work and /services redirect there)
-  contact/
-    page.tsx             → Contact
+  page.tsx               → Home (Work = #trabajo, Services = #servicios and Contact = #contacto are sections of the home; /work, /services and /contact redirect there)
   ai-lab/
     page.tsx             → AI Lab (placeholder)
   blog/
@@ -145,6 +143,7 @@ components/
   Footer.tsx             → Footer
   ProjectCard.tsx        → Project card with local screenshot
   ProjectModal.tsx       → Modal that opens on card click
+  ContactSection.tsx     → Contact form section (#contacto of the home)
 
 lib/
   i18n.tsx               → Language context and hook
@@ -209,7 +208,7 @@ Sections in order:
 - 3 service cards full detail with bullets
 - AI card uses cyan accent instead of amber
 
-### Step 9 — Contact page (`app/contact/page.tsx`)
+### Step 9 — Contact (section `#contacto` of the home, `components/ContactSection.tsx`; no separate page)
 - Form: Nombre/Name, Email, Mensaje/Message, Submit button
 - Formspree endpoint: I will provide this — use a placeholder `YOUR_FORMSPREE_ID` for now
 - Right column: location, languages, response time
