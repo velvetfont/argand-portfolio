@@ -34,3 +34,15 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Contact form
+
+The form on `/contact` posts to `app/api/contact/route.ts`, which emails each message through [Resend](https://resend.com) from the verified `argand.mx` domain.
+
+Environment variables (set in Vercel for Production and Preview):
+
+- `RESEND_API_KEY` (required): a Resend API key with sending access.
+- `CONTACT_TO_EMAIL` (optional): where messages go. Default `gabriel@argand.mx`.
+- `CONTACT_FROM_EMAIL` (optional): the sender. Default `Argand.mx <contacto@argand.mx>`.
+
+After changing a variable in Vercel, redeploy so the new value is picked up.
