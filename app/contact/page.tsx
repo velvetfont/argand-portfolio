@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/lib/i18n";
 
 type FormState = "idle" | "submitting" | "success" | "error";
@@ -8,6 +8,12 @@ type FormState = "idle" | "submitting" | "success" | "error";
 export default function ContactPage() {
   const { t, lang } = useLanguage();
   const [formState, setFormState] = useState<FormState>("idle");
+  // When the form appeared; the server rejects instant (bot) submissions.
+  const startedAt = useRef(0);
+
+  useEffect(() => {
+    startedAt.current = Date.now();
+  }, []);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -15,12 +21,13 @@ export default function ContactPage() {
 
     const form = e.currentTarget;
     const data = new FormData(form);
+    data.set("lang", lang);
+    data.set("started_at", String(startedAt.current));
 
     try {
-      const res = await fetch("https://formspree.io/f/YOUR_FORMSPREE_ID", {
+      const res = await fetch("/api/contact", {
         method: "POST",
         body: data,
-        headers: { Accept: "application/json" },
       });
       if (res.ok) {
         setFormState("success");
@@ -95,6 +102,12 @@ export default function ContactPage() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+              {/* Anti-spam honeypot: hidden from people, bots tend to fill it. */}
+              <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: "1px", height: "1px", overflow: "hidden" }}>
+                <label htmlFor="company">Company</label>
+                <input id="company" name="company" type="text" tabIndex={-1} autoComplete="off" />
+              </div>
+
               {/* Name */}
               <div className="flex flex-col gap-2">
                 <label
@@ -109,6 +122,8 @@ export default function ContactPage() {
                   name="name"
                   type="text"
                   required
+                  maxLength={200}
+                  autoComplete="name"
                   style={{
                     backgroundColor: "#0b0d10",
                     border: "1px solid rgba(245,158,11,0.12)",
@@ -138,6 +153,8 @@ export default function ContactPage() {
                   name="email"
                   type="email"
                   required
+                  maxLength={320}
+                  autoComplete="email"
                   style={{
                     backgroundColor: "#0b0d10",
                     border: "1px solid rgba(245,158,11,0.12)",
@@ -167,6 +184,7 @@ export default function ContactPage() {
                   name="message"
                   rows={5}
                   required
+                  maxLength={5000}
                   style={{
                     backgroundColor: "#0b0d10",
                     border: "1px solid rgba(245,158,11,0.12)",

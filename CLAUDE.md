@@ -38,7 +38,7 @@ I'm Gabriel Moreno Azcona (Gabo). Bilingual (ES/EN) freelance web developer and 
   - Text primary: `#e0e6ec`
   - Text muted: `rgba(224,230,236,0.4)`
 - **Hosting:** Vercel — connected to GitHub, auto-deploys on push
-- **Forms:** Formspree (I will provide endpoint when we reach Contact)
+- **Forms:** Resend, via `app/api/contact/route.ts` (needs `RESEND_API_KEY` in Vercel; optional `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`)
 - **Images:** Local screenshots in `public/projects/<id>.jpg`, generated with `npm run screenshots` (all) or `npm run screenshots -- 004` (one)
 
 ---
