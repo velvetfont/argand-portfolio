@@ -23,18 +23,6 @@ export default function Footer() {
 
         <div className="flex items-center gap-6">
           <a
-            href="https://github.com/velvetfont"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-mono text-xs transition-colors hover:text-amber-400"
-            style={{
-              color: "rgba(224,230,236,0.35)",
-              fontFamily: "var(--font-space-mono), monospace",
-            }}
-          >
-            // GitHub
-          </a>
-          <a
             href="mailto:gabriel@argand.mx"
             className="font-mono text-xs transition-colors hover:text-amber-400"
             style={{
